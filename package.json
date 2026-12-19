@@ -1,6 +1,6 @@
 {
   "name": "dsh-session-trash",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "private": true,
   "description": "Session recycle bin with a left sidebar entry, restore, permanent deletion, and empty trash.",
   "author": "proyrbreginald",

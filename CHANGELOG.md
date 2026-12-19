@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.4] - 2026-12-19
+
+### Changed
+
+- Widen the trash-can body and lid, soften the taper, and increase the handle stroke so the icon’s main subject feels sturdier and better balanced at plugin-card sizes.
+
 ## [1.0.3] - 2026-12-19
 
 ### Changed

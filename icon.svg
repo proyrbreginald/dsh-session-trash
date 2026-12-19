@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
   <defs>
-    <linearGradient id="trash-session-body" x1="12" y1="14" x2="24" y2="30.5" gradientUnits="userSpaceOnUse">
+    <linearGradient id="trash-session-body" x1="11" y1="14" x2="25" y2="30.5" gradientUnits="userSpaceOnUse">
       <stop stop-color="#7FCBFF"/>
       <stop offset="1" stop-color="#4A61E6"/>
     </linearGradient>
-    <linearGradient id="trash-session-lid" x1="9" y1="6" x2="27" y2="14" gradientUnits="userSpaceOnUse">
+    <linearGradient id="trash-session-lid" x1="8" y1="5.5" x2="28" y2="13.5" gradientUnits="userSpaceOnUse">
       <stop stop-color="#6FAEFF"/>
       <stop offset="1" stop-color="#4051D6"/>
     </linearGradient>
   </defs>
-  <path fill-rule="evenodd" clip-rule="evenodd" fill="url(#trash-session-body)" d="M11.5 12.6H24.5L23.55 28.4C23.45 29.75 22.35 30.8 21 30.8H15C13.65 30.8 12.55 29.75 12.45 28.4L11.5 12.6ZM15.9 16.8H20.1C21.2 16.8 22 17.6 22 18.7V21C22 22.1 21.2 22.9 20.1 22.9H17.8L15.4 25V22.9H15.9C14.8 22.9 14 22.1 14 21V18.7C14 17.6 14.8 16.8 15.9 16.8Z"/>
-  <circle cx="16.7" cy="19.9" r="1" fill="#2BC4BC"/>
-  <circle cx="19.3" cy="19.9" r="1" fill="#2BC4BC"/>
-  <path d="M14.4 9.2V7.4C14.4 6.2 15.4 5.3 16.6 5.3H19.4C20.6 5.3 21.6 6.2 21.6 7.4V9.2" stroke="url(#trash-session-lid)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="8.8" y="9.2" width="18.4" height="3.8" rx="1.9" fill="url(#trash-session-lid)"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" fill="url(#trash-session-body)" d="M10.2 12.9H25.8L25 28.9C24.95 29.85 24.2 30.6 23.25 30.6H12.75C11.8 30.6 11.05 29.85 11 28.9L10.2 12.9ZM15.5 16.9H20.5C21.8 16.9 22.6 17.7 22.6 19V21.6C22.6 22.9 21.8 23.7 20.5 23.7H17.4L13.9 25.9V23.7H15.5C14.2 23.7 13.4 22.9 13.4 21.6V19C13.4 17.7 14.2 16.9 15.5 16.9Z"/>
+  <circle cx="16.4" cy="20.3" r="1.15" fill="#2BC4BC"/>
+  <circle cx="19.6" cy="20.3" r="1.15" fill="#2BC4BC"/>
+  <path d="M13.7 9.1V7.5C13.7 6.4 14.6 5.6 15.7 5.6H20.3C21.4 5.6 22.3 6.4 22.3 7.5V9.1" stroke="url(#trash-session-lid)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="7.6" y="9.1" width="20.8" height="4.2" rx="2.1" fill="url(#trash-session-lid)"/>
 </svg>

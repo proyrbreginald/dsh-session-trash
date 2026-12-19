@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { join } from 'node:path'
 
@@ -47,7 +48,7 @@ fakeWindow.removeEventListener = () => {}
 const tFor = (language) => (namespace) => {
   const dict = dictionaries[namespace]?.[language]
   return (key, params = {}) => {
-    const raw = key.split('.').reduce((value, part) => value?.[part], dict)
+    const raw = dict?.[key]
     assert.equal(typeof raw, 'string', `missing ${language} dictionary key ${key}`)
     return raw.replace(/\{(\w+)\}/g, (_, name) => String(params[name] ?? `{${name}}`))
   }
@@ -95,6 +96,22 @@ const ctx = {
 
 mod.apply(ctx)
 
+const registered = dictionaries.sessionTrash
+assert.ok(registered?.zh && registered?.en, 'both locale dictionaries are registered')
+assert.deepEqual(
+  Object.keys(registered.zh).sort(),
+  Object.keys(registered.en).sort(),
+  'zh and en dictionaries expose the same keys',
+)
+const clientSource = readFileSync(new URL('../client.js', import.meta.url), 'utf8')
+const dottedKeys = new Set(
+  [...clientSource.matchAll(/'((?:error|dialog|notice|toast|move|menu)\.[A-Za-z]+)'/g)].map(match => match[1]),
+)
+for (const key of dottedKeys) {
+  assert.equal(typeof registered.zh[key], 'string', `zh dictionary has ${key}`)
+  assert.equal(typeof registered.en[key], 'string', `en dictionary has ${key}`)
+}
+
 const bySlot = (name) => registrations.filter(item => item.options.name === name)
 const main = bySlot('main')[0]
 const trailing = registrations.find(item => item.options.name === 'sidebar.panellist.trailing')
@@ -105,6 +122,11 @@ assert.ok(overlay, 'move confirmation overlay is registered')
 assert.equal(main.options.key, 'session-trash')
 assert.equal(registrations.find(item => item.options.name === 'sidebar.panellist')?.options.id, 'session-trash')
 assert.ok(registrations.find(item => item.options.name === 'contextMenu.icon' && item.options.key === 'session-trash.trash'))
+const menuIcon = registrations.find(item => item.options.name === 'contextMenu.icon')
+const menuIconHtml = renderToStaticMarkup(React.createElement(menuIcon.component, {}))
+assert.match(menuIconHtml, /viewBox="0 0 16 16"/)
+assert.match(menuIconHtml, /width="14"/)
+assert.match(menuIconHtml, /vector-effect="non-scaling-stroke"/)
 assert.equal(contributions.length, 1)
 
 const actions = {

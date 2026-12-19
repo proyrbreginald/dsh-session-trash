@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1] - 2026-12-19
+
+### Fixed
+
+- Flatten locale dictionaries before registration so dotted keys for the session menu, dialogs, notices, toasts, and errors resolve to the active language instead of a fallback key.
+- Use the host product-icon geometry and 14px menu icon box for the “Move to trash” action so it matches the other session menu icons.
+
 ## [1.0.0] - 2026-12-19
 
 ### Added

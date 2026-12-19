@@ -655,6 +655,24 @@ window.__ModuleLoader__.load({
 }
 `
 
+    /**
+     * The locale service stores one flat `Record<string, string>` per
+     * language. Keep the source dictionaries grouped for readability, then
+     * flatten them before registration so keys such as `menu.moveToTrash`
+     * resolve instead of falling back to the raw key.
+     */
+    function flattenDictionary(dictionary, prefix = '', target = {}) {
+      for (const [key, value] of Object.entries(dictionary)) {
+        const path = prefix === '' ? key : `${prefix}.${key}`
+        if (typeof value === 'string') {
+          target[path] = value
+        } else if (value !== null && typeof value === 'object') {
+          flattenDictionary(value, path, target)
+        }
+      }
+      return target
+    }
+
     function createStore(initial) {
       let value = initial
       const listeners = new Set()
@@ -799,39 +817,30 @@ window.__ModuleLoader__.load({
       return parts.length === 0 ? cwd : parts[parts.length - 1]
     }
 
-    function TrashGlyph({ size = 16 }) {
+    function TrashGlyph({ size = 16, scaled = false }) {
+      const stroke = {
+        stroke: 'currentColor',
+        strokeWidth: 1,
+        ...(scaled ? {} : { vectorEffect: 'non-scaling-stroke' }),
+      }
       return h('svg', {
         width: size,
         height: size,
-        viewBox: '0 0 20 20',
+        viewBox: '0 0 16 16',
         fill: 'none',
         'aria-hidden': true,
       },
+      h('path', { ...stroke, d: 'M1.28149 3.88831H14.7187' }),
       h('path', {
-        d: 'M3.5 5.6h13',
-        stroke: 'currentColor',
-        strokeWidth: 1.5,
-        strokeLinecap: 'round',
+        ...stroke,
+        d: 'M5.41602 3.88833V2.47962C5.41602 2.29282 5.52492 2.11366 5.71876 1.98157C5.9126 1.84948 6.17551 1.77527 6.44964 1.77527H9.55053C9.82466 1.77527 10.0876 1.84948 10.2814 1.98157C10.4753 2.11366 10.5842 2.29282 10.5842 2.47962V3.88833',
       }),
       h('path', {
-        d: 'M7.4 5.6V4.4A1.3 1.3 0 0 1 8.7 3.1h2.6a1.3 1.3 0 0 1 1.3 1.3v1.2',
-        stroke: 'currentColor',
-        strokeWidth: 1.5,
-        strokeLinecap: 'round',
+        ...stroke,
+        d: 'M2.57349 3.88831L3.19366 13.2943C3.21937 13.5502 3.33952 13.7872 3.53065 13.9593C3.72178 14.1313 3.97016 14.2259 4.22729 14.2246H11.7728C12.0299 14.2259 12.2783 14.1313 12.4694 13.9593C12.6605 13.7872 12.7807 13.5502 12.8064 13.2943L13.4266 3.88831',
       }),
-      h('path', {
-        d: 'M5.3 5.6l.8 10.1a1.7 1.7 0 0 0 1.7 1.6h4.4a1.7 1.7 0 0 0 1.7-1.6l.8-10.1',
-        stroke: 'currentColor',
-        strokeWidth: 1.5,
-        strokeLinecap: 'round',
-        strokeLinejoin: 'round',
-      }),
-      h('path', {
-        d: 'M8.4 9.1v4.5M11.6 9.1v4.5',
-        stroke: 'currentColor',
-        strokeWidth: 1.4,
-        strokeLinecap: 'round',
-      }))
+      h('path', { ...stroke, d: 'M6.44946 6.98926V11.1238' }),
+      h('path', { ...stroke, d: 'M9.55054 6.98926V11.1238' }))
     }
 
     function Dialog({
@@ -1137,7 +1146,7 @@ window.__ModuleLoader__.load({
       } else if (records.length === 0) {
         body = h('div', { className: 'dsh-session-trash-state' },
           h('div', { className: 'dsh-session-trash-stateIcon', 'aria-hidden': true },
-            h(TrashGlyph, { size: 34 })),
+            h(TrashGlyph, { size: 34, scaled: true })),
           h('h2', { className: 'dsh-session-trash-stateTitle' }, t('emptyTitle')),
           h('p', { className: 'dsh-session-trash-stateBody' }, t('emptyBody')))
       } else if (filtered.length === 0) {
@@ -1332,7 +1341,10 @@ window.__ModuleLoader__.load({
     }
 
     function apply(ctx) {
-      ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-session-trash: dictionaries')
+      ctx.effect(
+        () => ctx.locale.register(NS, { zh: flattenDictionary(zh), en: flattenDictionary(en) }),
+        'dsh-session-trash: dictionaries',
+      )
       const t = ctx.locale.bind(NS)
 
       ctx.effect(() => {
@@ -1454,10 +1466,10 @@ window.__ModuleLoader__.load({
           if (ctx.workspaces.list.getSnapshot().archivedSessionIds.includes(sessionId)) return []
           return [{
             id: 'move-to-trash',
-            label: ctx.locale.bind(NS)('menu.moveToTrash'),
+            label: t('menu.moveToTrash'),
             icon: { key: 'session-trash.trash' },
             separatorBefore: true,
-            failureLabel: ctx.locale.bind(NS)('move.failed'),
+            failureLabel: t('move.failed'),
             run: () => attemptMove(sessionId, displayTitle),
           }]
         },
@@ -1466,7 +1478,7 @@ window.__ModuleLoader__.load({
       ctx.slots.inject('contextMenu.icon', () => ctx.slots.register({
         name: 'contextMenu.icon',
         key: 'session-trash.trash',
-      }, () => h(TrashGlyph, { size: 15 })))
+      }, () => h(TrashGlyph, { size: 14 })))
 
       ctx.slots.inject('main', () => ctx.slots.register({
         name: 'main',

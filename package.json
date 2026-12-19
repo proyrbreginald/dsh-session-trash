@@ -1,0 +1,65 @@
+{
+  "name": "dsh-session-trash",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Session recycle bin with a left sidebar entry, restore, permanent deletion, and empty trash.",
+  "author": "proyrbreginald",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "session",
+    "trash"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/proyrbreginald/dsh-session-trash.git"
+  },
+  "homepage": "https://github.com/proyrbreginald/dsh-session-trash#readme",
+  "bugs": {
+    "url": "https://github.com/proyrbreginald/dsh-session-trash/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check client.js && node tests/host.smoke.mjs",
+    "test": "node tests/host.smoke.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-context-menu",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-api-workspace-controller"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  }
+}

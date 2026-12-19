@@ -1,0 +1,14 @@
+# Changelog
+
+## [1.0.0] - 2026-12-19
+
+### Added
+
+- Left-sidebar Trash entry with a count badge.
+- Session menu action to move a session to the trash, with an Undo notice.
+- Trash page with search, restore, permanent delete, and empty trash.
+- Confirmation before stopping active turns, background jobs, or scheduled tasks.
+- Persistent trash and tombstone records through the DSH storage domain.
+- Session query filtering and event handling so trashed sessions stay out of the sidebar and search.
+- Hardened loopback route handling with same-origin and plugin-header checks.
+- Chinese and English UI copy, original icon, and plugin-management metadata.

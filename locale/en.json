@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session trash",
+    "description": "Move sessions to a recycle bin from the session menu, then restore them or delete them permanently from the Trash entry in the left sidebar."
+  }
+}

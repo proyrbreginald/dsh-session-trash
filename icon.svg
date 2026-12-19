@@ -1,8 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
-  <path d="M11.2 12.2h13.6l-1.35 17.1a2.2 2.2 0 0 1-2.19 2H14.74a2.2 2.2 0 0 1-2.19-2L11.2 12.2Z" fill="#557a9a"/>
-  <rect x="7.1" y="8.7" width="21.8" height="3.9" rx="1.95" fill="#3e5f7b"/>
-  <path d="M13.7 9V7.4A2.4 2.4 0 0 1 16.1 5h3.8a2.4 2.4 0 0 1 2.4 2.4V9h-2.8V8a.8.8 0 0 0-.8-.8h-1.4a.8.8 0 0 0-.8.8v1h-2.8Z" fill="#3e5f7b"/>
-  <path d="M13.8 17.2h8.4a2.2 2.2 0 0 1 2.2 2.2v3.1a2.2 2.2 0 0 1-2.2 2.2h-3.1l-2.6 2.4v-2.4h-2.7a2.2 2.2 0 0 1-2.2-2.2v-3.1a2.2 2.2 0 0 1 2.2-2.2Z" fill="#f2e6cf"/>
-  <circle cx="16.6" cy="21" r="1" fill="#557a9a"/>
-  <circle cx="19.8" cy="21" r="1" fill="#557a9a"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="trash-session-body" x1="12" y1="14" x2="24" y2="30.5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7FCBFF"/>
+      <stop offset="1" stop-color="#4A61E6"/>
+    </linearGradient>
+    <linearGradient id="trash-session-lid" x1="9" y1="6" x2="27" y2="14" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6FAEFF"/>
+      <stop offset="1" stop-color="#4051D6"/>
+    </linearGradient>
+  </defs>
+  <path fill-rule="evenodd" clip-rule="evenodd" fill="url(#trash-session-body)" d="M11.5 12.6H24.5L23.55 28.4C23.45 29.75 22.35 30.8 21 30.8H15C13.65 30.8 12.55 29.75 12.45 28.4L11.5 12.6ZM15.9 16.8H20.1C21.2 16.8 22 17.6 22 18.7V21C22 22.1 21.2 22.9 20.1 22.9H17.8L15.4 25V22.9H15.9C14.8 22.9 14 22.1 14 21V18.7C14 17.6 14.8 16.8 15.9 16.8Z"/>
+  <circle cx="16.7" cy="19.9" r="1" fill="#2BC4BC"/>
+  <circle cx="19.3" cy="19.9" r="1" fill="#2BC4BC"/>
+  <path d="M14.4 9.2V7.4C14.4 6.2 15.4 5.3 16.6 5.3H19.4C20.6 5.3 21.6 6.2 21.6 7.4V9.2" stroke="url(#trash-session-lid)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="8.8" y="9.2" width="18.4" height="3.8" rx="1.9" fill="url(#trash-session-lid)"/>
 </svg>

@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.3] - 2026-12-19
+
+### Changed
+
+- Redesigned the plugin-page icon as a bold blue-gradient trash can with a transparent speech-bubble cutout and teal message dots, matching the flat gradient style of the other DSH plugin icons.
+
 ## [1.0.2] - 2026-12-19
 
 ### Fixed

@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.2] - 2026-12-19
+
+### Fixed
+
+- Remove the class-name mismatch that let the screen-reader count sentence render inside the blue sidebar pill. The badge now shows only the number and exposes the full “回收站中有 N 个会话” sentence through `aria-label`, so it remains available to assistive technology without appearing as visible text.
+
 ## [1.0.1] - 2026-12-19
 
 ### Fixed

@@ -111,6 +111,30 @@ for (const key of dottedKeys) {
   assert.equal(typeof registered.zh[key], 'string', `zh dictionary has ${key}`)
   assert.equal(typeof registered.en[key], 'string', `en dictionary has ${key}`)
 }
+const cssSource = clientSource.match(/const STYLES = `([\s\S]*?)`/)?.[1] ?? ''
+const cssClasses = new Set([...cssSource.matchAll(/\.(dsh-session-trash-[A-Za-z0-9_-]+)/g)].map(match => match[1]))
+const usedClasses = new Set()
+for (const match of clientSource.matchAll(/className: '([^']+)'/g)) {
+  for (const token of match[1].split(/\s+/)) {
+    if (token.startsWith('dsh-session-trash-')) usedClasses.add(token)
+  }
+}
+for (const match of clientSource.matchAll(/className: `([^`]+)`/g)) {
+  for (const token of match[1].split(/\s+/)) {
+    if (!token.startsWith('dsh-session-trash-')) continue
+    const prefix = token.replace(/\$\{[^}]+\}$/, '')
+    if (prefix.endsWith('-')) {
+      for (const cssClass of cssClasses) {
+        if (cssClass.startsWith(prefix)) usedClasses.add(cssClass)
+      }
+    } else {
+      usedClasses.add(token)
+    }
+  }
+}
+for (const usedClass of usedClasses) {
+  assert.ok(cssClasses.has(usedClass), `the stylesheet defines ${usedClass}`)
+}
 
 const bySlot = (name) => registrations.filter(item => item.options.name === name)
 const main = bySlot('main')[0]
@@ -189,6 +213,10 @@ const badge = renderToStaticMarkup(React.createElement(trailing.component, {
 }))
 assert.match(badge, />2</)
 assert.match(badge, /回收站中有 2 个会话/)
+assert.match(badge, /role="img"/)
+assert.match(badge, /aria-label="回收站中有 2 个会话"/)
+assert.doesNotMatch(badge, />回收站中有/)
+assert.doesNotMatch(badge, /visuallyHidden/)
 
 const pending = { sessionId: 'session-2', title: 'Running one' }
 const usePending = selector => selector(pending)

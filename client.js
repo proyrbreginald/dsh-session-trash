@@ -604,14 +604,6 @@ window.__ModuleLoader__.load({
   font-size: 10px;
   line-height: 14px;
 }
-.dsh-session-trash-visuallyHidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 @container (max-width: 640px) {
   .dsh-session-trash-content {
     padding-inline: 16px;
@@ -1331,13 +1323,16 @@ window.__ModuleLoader__.load({
       const count = useTrash(state => state.records.length)
       if (count === 0) return null
       const shown = count > 99 ? '99+' : String(count)
+      // The host button labels itself and points aria-describedby at this
+      // trailing container, so keep the sentence as an accessible label rather
+      // than as text that can surface inside the visual pill.
       return h('span', {
         className: 'dsh-session-trash-badge',
         'data-wide': wide ? '' : undefined,
+        role: 'img',
+        'aria-label': t('countAria', { count }),
       },
-      h('span', { 'aria-hidden': true }, shown),
-      h('span', { className: 'dsh-session-trash-visually-hidden' },
-        t('countAria', { count })))
+      h('span', { 'aria-hidden': true }, shown))
     }
 
     function apply(ctx) {
